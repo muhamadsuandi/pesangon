@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulasi dan kalkulator perhitungan pesangon pemutusan hubungan kerja (PHK) di Indonesia sesuai ketentuan Undang-Undang Cipta Kerja (PP No. 35 Tahun 2021).">
+  <title>Kalkulator Pesangon & Kompensasi PHK - UU Cipta Kerja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Aturan Terbaru PP 35/2021</span>
+      <h1>Kalkulator Pesangon PHK</h1>
+      <p>Simulasi perhitungan uang pesangon, penghargaan masa kerja, dan penggantian hak sesuai dengan Undang-Undang Cipta Kerja.</p>
+    </header>
+
+    <main class="calculator-grid">
+      <!-- Input Card -->
+      <section class="card">
+        <div class="card-tabs">
+          <button type="button" id="btn-pkwtt" class="tab-btn active">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Pesangon PKWTT (Tetap)
+          </button>
+          <button type="button" id="btn-pkwt" class="tab-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px; vertical-align: middle;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Pesangon PKWT (Kontrak)
+          </button>
+        </div>
+        
+        <form id="pesangon-form" onsubmit="event.preventDefault();">
+
+          <!-- Masa Kerja Dates -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="start-date">Tanggal Mulai Kerja</label>
+              <input type="date" id="start-date" required>
+            </div>
+            <div class="form-group">
+              <label for="end-date">Tanggal Selesai Kerja / PHK</label>
+              <input type="date" id="end-date" required>
+            </div>
+          </div>
+
+          <!-- Upah -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="basic-salary">Gaji Pokok Bulanan</label>
+              <div class="input-currency">
+                <input type="text" id="basic-salary" value="5.000.000" inputmode="numeric" placeholder="0" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fixed-allowance">Tunjangan Tetap Bulanan</label>
+              <div class="input-currency">
+                <input type="text" id="fixed-allowance" value="1.000.000" inputmode="numeric" placeholder="0">
+              </div>
+              <span class="help-text">Misal: Tunjangan Jabatan, dll.</span>
+            </div>
+          </div>
+
+          <!-- Alasan PHK (Only for PKWTT) -->
+          <div class="form-group" id="section-pkwtt-reason">
+            <label for="termination-reason">Alasan Pemutusan Hubungan Kerja (PHK)</label>
+            <select id="termination-reason">
+              <optgroup label="Kondisi Perusahaan / Operasional">
+                <option value="efisiensi_rugi">Perusahaan Melakukan Efisiensi karena Mengalami Kerugian (UP 0.5x, UPMK 1x)</option>
+                <option value="efisiensi_cegah">Perusahaan Melakukan Efisiensi untuk Mencegah Kerugian (UP 1x, UPMK 1x)</option>
+                <option value="tutup_rugi_force_majeure">Perusahaan Tutup karena Rugi Terus Menerus / Keadaan Memaksa (Force Majeure) (UP 0.5x, UPMK 1x)</option>
+                <option value="tutup_tidak_rugi">Perusahaan Tutup Bukan karena Mengalami Kerugian (UP 1x, UPMK 1x)</option>
+                <option value="pailit">Perusahaan Dinyatakan Pailit (UP 0.5x, UPMK 1x)</option>
+                <option value="pkpu_rugi">Perusahaan dalam PKPU karena Mengalami Kerugian (UP 0.5x, UPMK 1x)</option>
+              </optgroup>
+              <optgroup label="Perubahan Status / Kepemilikan">
+                <option value="merger_tolak_pekerja">Merger / Akuisisi (Pekerja Tidak Bersedia Melanjutkan Kerja) (UP 1x, UPMK 1x)</option>
+                <option value="merger_tolak_pengusaha">Merger / Akuisisi (Pengusaha Tidak Bersedia Melanjutkan Kerja) (UP 1x, UPMK 1x)</option>
+                <option value="merger_syarat_berubah">Merger / Akuisisi (Perubahan Syarat Kerja & Pekerja Tidak Bersedia Melanjutkan) (UP 0.5x, UPMK 1x)</option>
+              </optgroup>
+              <optgroup label="Tindakan & Pelanggaran Pekerja">
+                <option value="pelanggaran_sp">Pekerja Melanggar Perjanjian Kerja / PP / PKB (Setelah SP 1, 2, dan 3) (UP 0.5x, UPMK 1x)</option>
+                <option value="resign" selected>Pekerja Mengundurkan Diri secara Sukarela (UP 0x, UPMK 0x, dapat Uang Pisah)</option>
+                <option value="mangkir">Pekerja Mangkir 5 Hari Kerja Berturut-turut setelah dipanggil patut (UP 0x, UPMK 0x)</option>
+              </optgroup>
+              <optgroup label="Keadaan Khusus & Hak Pekerja">
+                <option value="meninggal">Pekerja Meninggal Dunia (UP 2x, UPMK 1x)</option>
+                <option value="sakit_cacat">Pekerja Sakit Berkepanjangan / Cacat Akibat Kerja &gt;= 12 Bulan (UP 2x, UPMK 1x)</option>
+                <option value="pensiun">Pekerja Memasuki Usia Pensiun (UP 1.75x, UPMK 1x)</option>
+                <option value="perbuatan_buruk_pengusaha_terbukti">Pekerja Mengajukan PHK karena Perbuatan Buruk Pengusaha &amp; Terbukti (UP 2x, UPMK 1x)</option>
+                <option value="perbuatan_buruk_pengusaha_tidak_terbukti">Pekerja Mengajukan PHK karena Perbuatan Buruk Pengusaha &amp; Tidak Terbukti (UP 0x, UPMK 0x)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Uang Penggantian Hak (UPH) -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="remaining-leave">Sisa Cuti Tahunan (Hari)</label>
+              <input type="number" id="remaining-leave" value="6" min="0" placeholder="0">
+              <span class="help-text">Cuti belum diambil & belum gugur</span>
+            </div>
+            <div class="form-group">
+              <label for="return-cost">Ongkos/Biaya Pulang (jika ada)</label>
+              <div class="input-currency">
+                <input type="text" id="return-cost" value="0" inputmode="numeric" placeholder="0">
+              </div>
+              <span class="help-text">Biaya pulang pekerja dan keluarga</span>
+            </div>
+          </div>
+
+          <!-- Uang Pisah (Only for PKWTT) -->
+          <div class="form-group" id="section-uang-pisah">
+            <label for="uang-pisah">Uang Pisah Kustom (jika diatur perusahaan)</label>
+            <div class="input-currency">
+              <input type="text" id="uang-pisah" value="0" inputmode="numeric" placeholder="0">
+            </div>
+            <span class="help-text">Diatur dalam Perjanjian Kerja / PP / PKB perusahaan Anda.</span>
+          </div>
+
+          <div class="info-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <div>
+              <strong>Uang Pisah:</strong> Berdasarkan PP 35/2021, uang pisah tidak memiliki rumus baku pemerintah. Besaran dan syaratnya diatur sepenuhnya oleh kebijakan internal perusahaan Anda (PK/PP/PKB).
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Output Card -->
+      <section class="card">
+        <h2 class="card-title">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-pie-chart"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+          Hasil Simulasi Kompensasi
+        </h2>
+
+        <!-- Empty State Placeholder -->
+        <div id="result-placeholder" class="result-placeholder hidden">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <p>Masukkan tanggal mulai kerja dan upah bulanan dengan benar untuk melihat hasil perhitungan.</p>
+        </div>
+
+        <!-- Result Content -->
+        <div id="result-wrapper" class="result-wrapper">
+          <div class="total-card">
+            <div class="total-label">Estimasi Total Diterima</div>
+            <div class="total-amount" id="total-amount">Rp 0</div>
+          </div>
+
+          <div class="breakdown-list">
+            <!-- Durasi Masa Kerja -->
+            <div class="breakdown-item">
+              <div class="item-info">
+                <span class="item-title">Masa Kerja Dihitung</span>
+                <span class="item-subtitle">Durasi total pengabdian</span>
+              </div>
+              <span class="item-value" id="text-masa-kerja">-</span>
+            </div>
+
+            <!-- Uang Pesangon (UP) -->
+            <div class="breakdown-item" id="item-up">
+              <div class="item-info">
+                <span class="item-title">Uang Pesangon (UP)</span>
+                <span class="item-subtitle" id="up-multiplier">1x ketentuan (alasan umum)</span>
+                <span class="help-text" id="up-base">0 Bulan upah</span>
+              </div>
+              <span class="item-value" id="up-total">Rp 0</span>
+            </div>
+
+            <!-- Uang Penghargaan Masa Kerja (UPMK) -->
+            <div class="breakdown-item" id="item-upmk">
+              <div class="item-info">
+                <span class="item-title">Uang Penghargaan Masa Kerja (UPMK)</span>
+                <span class="item-subtitle" id="upmk-multiplier">1x ketentuan (alasan umum)</span>
+                <span class="help-text" id="upmk-base">0 Bulan upah</span>
+              </div>
+              <span class="item-value" id="upmk-total">Rp 0</span>
+            </div>
+
+            <!-- Uang Penggantian Hak (UPH) -->
+            <div class="breakdown-item">
+              <div class="item-info">
+                <span class="item-title">Uang Penggantian Hak (UPH)</span>
+                <span class="item-subtitle" id="uph-subtitle">Cuti tahunan, ongkos pulang, & uang pisah</span>
+              </div>
+              <span class="item-value" id="uph-total">Rp 0</span>
+            </div>
+          </div>
+
+          <!-- Step by Step Section -->
+          <div class="step-container">
+            <h3 class="step-title" id="explanation-title">Langkah Perhitungan Kompensasi</h3>
+            <ul class="steps-list" id="steps-list">
+              <!-- Steps dynamically rendered by app.js -->
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Kalkulator Pesangon PHK Indonesia - Sesuai PP 35/2021. Data bersifat simulasi dan estimasi.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
